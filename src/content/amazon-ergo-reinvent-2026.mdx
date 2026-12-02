@@ -1,0 +1,137 @@
+---
+title: "Amazon Ergo: el modelo abierto de AWS, precio y qué trae"
+description: "Amazon lanzó Ergo, su primer modelo de pesos abiertos para programar y agentes. Precio, velocidad, benchmarks y los chips Trainium de re:Invent 2026."
+date: "2026-12-01"
+cover: "/media/blog/amazon-ergo-reinvent-2026/portada.jpg"
+coverCredit: "dronepicr, CC BY 2.0, vía Wikimedia Commons"
+coverSource: "https://commons.wikimedia.org/wiki/File:Amazon_Web_Services_exhibition_stand_at_Gamescom_2022_in_Cologne_(52759816381).jpg"
+color: "violeta"
+tags: ["amazon", "aws", "inteligencia-artificial", "tecnologia"]
+---
+
+Amazon presentó Ergo este martes 1 de diciembre de 2026: un modelo de IA de pesos abiertos pensado para programar y para agentes que hacen trabajo real. Lo anunció Matt Garman, CEO de AWS, en el keynote principal de re:Invent en Las Vegas, junto con un chip nuevo para acelerar la inferencia, un adelanto de Trainium4 y una herramienta para ponerles reglas a los agentes.
+
+Aquí va lo importante ordenado: qué es Ergo, cuánto cuesta, qué tan bueno es según Amazon y qué más salió del keynote. Datos a 1 de diciembre de 2026.
+
+## Qué es Amazon Ergo: la respuesta corta
+
+**Amazon Ergo es un modelo de razonamiento para agentes y desarrollo de software, publicado con pesos abiertos.** En Amazon Bedrock cuesta US$1 por millón de tokens de entrada y US$3 por millón de salida, y genera más de 400 tokens por segundo. Los pesos se pueden descargar gratis desde Hugging Face y correr en infraestructura propia.
+
+Amazon lo describe en [su anuncio oficial](https://www.aboutamazon.com/amazon-ergo) como un modelo "para trabajo del mundo real", escrito por su equipo Amazon Frontier Model Research. Según [iTWire](https://itwire.com/business-it-news/data/aws-re-invent-2026-matt-garmans-keynote-takes-on-trust-cost-and-security-to-get-ai-agents-out-of-the-pilot-phase), que cubrió el keynote, es el primer modelo de pesos abiertos desarrollado internamente por Amazon y está disponible de forma general desde hoy.
+
+## Ficha técnica de Ergo
+
+| Dato | Valor |
+| --- | --- |
+| Tipo | Mezcla de expertos (MoE) |
+| Parámetros | 1,1 billones en total, 55.000 millones activos por token |
+| Precio en Bedrock | US$1 por millón de tokens de entrada, US$3 por millón de salida |
+| Velocidad estándar | Más de 400 tokens de salida por segundo, servido en Trainium3 |
+| Modo Turbo | Hasta 2.200 tokens por segundo en Trainium3SR, en vista previa limitada |
+| Dónde se usa | Bedrock, Kiro, SageMaker y descarga libre en Hugging Face |
+| Licencia | Amazon Ergo Open Weight License |
+
+Fuentes de la tabla: [iTWire](https://itwire.com/business-it-news/data/aws-re-invent-2026-matt-garmans-keynote-takes-on-trust-cost-and-security-to-get-ai-agents-out-of-the-pilot-phase) para arquitectura, precio y licencia; [el resumen oficial de re:Invent 2026](https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates) para la velocidad y la llegada a Kiro; y [el anuncio de Trainium3SR](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip) para el modo rápido.
+
+Un detalle que no es menor: el precio del modo Turbo todavía no se conoce, y Amazon tampoco ha dicho en qué regiones de Bedrock va a estar Ergo.
+
+## Licencia: ¿qué tan abierto es Ergo?
+
+Bastante, con una letra chica. Según [iTWire](https://itwire.com/business-it-news/data/aws-re-invent-2026-matt-garmans-keynote-takes-on-trust-cost-and-security-to-get-ai-agents-out-of-the-pilot-phase), la licencia permite uso comercial, ajuste fino, modificación y redistribución, siempre que se respete la política de uso aceptable de Amazon.
+
+La excepción: las empresas que vendan modelos de IA como servicio alojado y facturen más de US$20 millones al año necesitan un acuerdo aparte con Amazon. Para una pyme, un estudio de software o alguien que quiere probarlo en su propio servidor, eso no aplica.
+
+Los pesos vienen con contenedores listos para vLLM y SGLang, dos de los motores más usados para servir modelos abiertos.
+
+### ¿Se puede correr Ergo en un PC?
+
+En la práctica, no. Con 1,1 billones de parámetros, incluso comprimido a 4 bits el modelo ocupa más de 500 GB solo en pesos (cuenta propia: 1,1 billones por medio byte). Eso es territorio de servidores con varias GPU de centro de datos, no de una tarjeta gamer. Lo abierto sirve sobre todo a empresas que quieren correrlo en su propia nube o adaptarlo con sus datos.
+
+## Benchmarks: qué tan bueno es Ergo según Amazon
+
+Ojo con esta sección: todos los números son de Amazon y todavía no hay pruebas independientes. Dicho eso, [el anuncio de Ergo](https://www.aboutamazon.com/amazon-ergo) afirma que es el primero entre los modelos abiertos de Estados Unidos en los siete benchmarks de programación que reporta.
+
+| Prueba | Ergo | Comparación |
+| --- | --- | --- |
+| DeepSWE | 74,2 | Kimi K3.1 Pro 77,9 · Claude Opus 5.5 71,3 · GPT-6 Astra 71,2 |
+| FMR-Bench AI SWE (interno de Amazon) | 65,4 | Kimi K3.1 Pro 58,6 · Claude Opus 5.5 85,3 · GPT-6 Astra 80,8 |
+| Tiempo por tarea (AI SWE) | 14,3 min | Kimi K3.1 Pro 21,7 min |
+| Costo por tarea (AI SWE) | US$1,41 | Kimi K3.1 Pro US$1,58 |
+
+Lo que dicen esas cifras, leídas con calma:
+
+- **Frente a otros modelos abiertos**, Ergo pelea arriba, pero no gana en todo. Kimi K3.1 Pro, un modelo abierto chino, le saca ventaja en DeepSWE. Por eso Amazon habla de "primero entre los modelos abiertos estadounidenses".
+
+- **Frente a los modelos cerrados de punta**, queda atrás en la prueba interna de Amazon: 65,4 contra 85,3 de Claude Opus 5.5 y 80,8 de GPT-6 Astra. Peter DeSantis, vicepresidente senior de AWS, reconoció en el escenario que Ergo está detrás de los últimos modelos cerrados, aunque dijo que la diferencia es pequeña, según [iTWire](https://itwire.com/business-it-news/data/aws-re-invent-2026-matt-garmans-keynote-takes-on-trust-cost-and-security-to-get-ai-agents-out-of-the-pilot-phase).
+
+- **La apuesta real es velocidad y precio.** Amazon dice que Ergo termina tareas de programación 50 % más rápido que Kimi K3.1 Pro y cerca de 10 % más barato.
+
+## Trainium3SR: el chip que hace a Ergo cinco veces más rápido
+
+El otro anuncio grande fue de hardware. [Trainium3SR](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip) junta el chip Trainium3 con un chip nuevo basado en memoria SRAM, y reparte el trabajo así:
+
+1. **Trainium3** lee el prompt y arma la memoria de trabajo del modelo (la etapa llamada prefill), que exige mucho cálculo.
+2. **El chip SRAM** genera la respuesta token por token (la etapa de decode), donde el cuello de botella es mover datos y no calcular.
+
+Con esa combinación, Ergo llega a 2.200 tokens por segundo, casi cinco veces su velocidad normal. Trainium3SR está en vista previa limitada y Amazon promete sumar capacidad en los próximos meses.
+
+## Trainium4 y Trainium fuera de AWS
+
+Amazon también actualizó lo que se sabe de [Trainium4](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip), que llega en la segunda mitad de 2027:
+
+| | Meta anunciada en dic. 2025 | Proyección a dic. 2026 |
+| --- | --- | --- |
+| Cómputo vs Trainium3 | Al menos 6 veces | 10 veces |
+| Ancho de banda de memoria | 4 veces | 5 veces |
+| Capacidad de memoria | No indicada | 2 veces |
+
+Hay dos datos más que muestran para dónde va la cosa. El primero: según [iTWire](https://itwire.com/business-it-news/data/aws-re-invent-2026-matt-garmans-keynote-takes-on-trust-cost-and-security-to-get-ai-agents-out-of-the-pilot-phase), AWS planea ofrecer Trainium3 a clientes fuera de sus propios centros de datos en 2027, algo que nunca había hecho. El segundo: en [el anuncio de Trainium3SR](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip), Amazon cuenta que OpenAI se comprometió a usar 2 gigawatts de capacidad Trainium desde 2027, y que los modelos Claude de Anthropic ya corren en más de un millón de chips Trainium2.
+
+Si vienes siguiendo la pelea por los chips de IA, esto conecta directo con lo que pasó con Nvidia hace unas semanas: te lo contamos en [Nvidia reinstala a Jensen Huang](/blog/jensen-huang-vuelve-nvidia). AWS igual sigue comprando Nvidia: en el mismo evento lanzó instancias con la arquitectura Vera Rubin.
+
+## Sam Altman en re:Invent y la alianza con OpenAI
+
+Sam Altman, CEO de OpenAI, fue uno de los invitados del keynote. De acuerdo con [iTWire](https://itwire.com/business-it-news/data/aws-re-invent-2026-matt-garmans-keynote-takes-on-trust-cost-and-security-to-get-ai-agents-out-of-the-pilot-phase), dijo que el entrenamiento de agentes corre hasta 10 veces más rápido en AWS, y ambas empresas anunciaron equipos de ingeniería conjuntos para desplegar modelos de OpenAI directo en las cuentas AWS de los clientes.
+
+[El resumen oficial](https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates) agrega que GPT-6 Cyber, el modelo de ciberseguridad de OpenAI, llega a Bedrock con hasta US$25 millones en créditos de AWS para clientes que califiquen.
+
+## Greenlight y el resto de los anuncios
+
+Ergo se llevó los titulares, pero el keynote tuvo bastante más. Lo más relevante:
+
+- **AWS Greenlight (vista previa)**: escribes reglas en lenguaje normal, como "los reembolsos de más de US$200 necesitan aprobación", y Greenlight las convierte en reglas deterministas que se aplican fuera del agente. Si una acción rompe una regla, se bloquea. Funciona con Kiro, Claude Code y Codex, según [eWeek](https://www.eweek.com/news/aws-reinvent-2026-keynote-ai/). Precio y fecha de disponibilidad general, sin anunciar.
+
+- **AWS Context (disponible)**: arma un mapa de cómo se conectan los datos de una empresa. Crear el grafo es gratis en Aurora, RDS, DynamoDB, Athena, Redshift y S3 Tables.
+
+- **Athena con DuckDB (vista previa)**: el primer servicio de análisis de AWS construido sobre DuckDB, que después llegará a EMR y Redshift.
+
+- **Bedrock Gateway (vista previa cerrada)**: límites de gasto en dólares por usuario, grupo o rol, y un enrutador que manda las tareas difíciles a modelos grandes y las simples a modelos más baratos.
+
+El detalle de cada uno está en [el resumen oficial de re:Invent 2026](https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates).
+
+## Qué significa Ergo si programas o tienes un negocio
+
+Para quien programa, Ergo suma una opción abierta y barata a la lista de modelos para agentes de código. A US$3 por millón de tokens de salida, en la prueba de Amazon una tarea promedio de programación costó US$1,41. Si ese número se sostiene en pruebas independientes, es un precio que compite fuerte.
+
+Para un negocio, lo interesante es otra cosa: Greenlight y Bedrock Gateway apuntan a lo que frena a muchas empresas con los agentes, que es el miedo a que hagan algo que no deben o gasten de más. Si estás pensando en sumar IA a tu web o tu app, conviene mirar ese lado antes que el modelo de moda. En [proyectos](/proyectos) puedes ver qué tipo de trabajo hago con clientes.
+
+## Preguntas frecuentes
+
+### ¿Amazon Ergo es gratis?
+
+Los pesos se descargan gratis desde Hugging Face. Usarlo en Amazon Bedrock cuesta US$1 por millón de tokens de entrada y US$3 por millón de salida.
+
+### ¿Ergo es mejor que Claude o GPT?
+
+Según los propios números de Amazon, no: en su prueba interna de programación queda detrás de Claude Opus 5.5 y GPT-6 Astra. Su argumento es la velocidad, el precio y que es abierto.
+
+### ¿Cuándo sale Trainium4?
+
+En la segunda mitad de 2027, con 10 veces el cómputo de Trainium3 según la proyección actual de Amazon.
+
+## En resumen
+
+- **Amazon Ergo** es el primer modelo de pesos abiertos hecho por Amazon: 1,1 billones de parámetros, US$1 / US$3 por millón de tokens en Bedrock y más de 400 tokens por segundo.
+- Según Amazon, lidera entre los modelos abiertos estadounidenses en programación, pero queda detrás de los mejores modelos cerrados y de Kimi K3.1 Pro en algunas pruebas.
+- **Trainium3SR** lo acelera hasta 2.200 tokens por segundo, **Trainium4** llega en 2027 con 10 veces el cómputo de Trainium3 y AWS venderá Trainium3 fuera de sus centros de datos desde 2027.
+- Faltan pruebas independientes, el precio del modo Turbo y las regiones donde estará disponible.
