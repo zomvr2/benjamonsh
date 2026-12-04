@@ -1,70 +1,46 @@
 "use client";
+import Image from "next/image";
 import { useRef, useSyncExternalStore, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 const display = { fontFamily: "var(--display)", fontWeight: 800 } as const;
-const text = { fontFamily: "var(--font)", fontWeight: 700 } as const;
 
-// Stickers SVG dibujados a mano: borde blanco troquelado y colores de la paleta.
 const BADGE = (
   <svg viewBox="0 0 200 140">
-    <rect x="4" y="4" width="192" height="132" rx="16" fill="#fff" />
-    <path d="M8 22a14 14 0 0 1 14-14h156a14 14 0 0 1 14 14v34H8z" fill="#e8365d" />
-    <path d="M8 118h184v0a14 14 0 0 1-14 14H22a14 14 0 0 1-14-14z" fill="#e8365d" />
-    <text x="100" y="32" textAnchor="middle" fontSize="20" fill="#fff" style={display}>hola</text>
-    <text x="100" y="49" textAnchor="middle" fontSize="10.5" fill="#fff" letterSpacing="1.5" style={text}>ME LLAMO</text>
-    <text x="100" y="101" textAnchor="middle" fontSize="40" fill="#1f1d1c" transform="rotate(-4 100 90)" style={display}>benja</text>
+    <rect x="7" y="7" width="186" height="126" rx="17" fill="white" stroke="white" strokeWidth="12" />
+    <rect x="9" y="9" width="182" height="122" rx="16" fill="#fff7e6" stroke="#1f1d1c" strokeWidth="3" />
+    <path d="M9 35V25a16 16 0 0 1 16-16h150a16 16 0 0 1 16 16v10Z" fill="#ff7a1a" stroke="#1f1d1c" strokeWidth="3" />
+    <rect x="79" y="18" width="42" height="8" rx="4" fill="#fff7e6" stroke="#1f1d1c" strokeWidth="2" />
+    <text x="24" y="62" fontSize="18" fill="#1f1d1c" style={display}>hola, me llamo</text>
+    <text x="23" y="111" fontSize="46" fill="#1f1d1c" style={display}>benja</text>
+    <path d="M153 91q13-10 23 1m-33 8q9 15 25 4" fill="none" stroke="#b34a00" strokeWidth="4" strokeLinecap="round" />
+    <circle cx="139" cy="91" r="3.3" fill="#b34a00" />
   </svg>
 );
+
 const FOLDER = (
   <svg viewBox="0 0 120 104">
-    <path d="M6 22a10 10 0 0 1 10-10h30l10 10h48a10 10 0 0 1 10 10v56a10 10 0 0 1-10 10H16A10 10 0 0 1 6 88z" fill="#fff" stroke="#fff" strokeWidth="10" strokeLinejoin="round" />
-    <path d="M6 22a10 10 0 0 1 10-10h30l10 10h48a10 10 0 0 1 10 10v56a10 10 0 0 1-10 10H16A10 10 0 0 1 6 88z" fill="#3cb6dd" />
-    <path d="M6 36a8 8 0 0 1 8-8h92a8 8 0 0 1 8 8v52a10 10 0 0 1-10 10H16A10 10 0 0 1 6 88z" fill="#8fd6ee" />
-    <rect x="24" y="58" width="72" height="20" rx="10" fill="#fff" />
-    <text x="60" y="72" textAnchor="middle" fontSize="11" fill="#0a5f80" style={text}>proyectos</text>
+    <path d="M8 30V22a9 9 0 0 1 9-9h30l11 11h45a9 9 0 0 1 9 9v53a9 9 0 0 1-9 9H17a9 9 0 0 1-9-9Z" fill="#d9baff" stroke="white" strokeWidth="11" strokeLinejoin="round" />
+    <path d="M8 30V22a9 9 0 0 1 9-9h30l11 11h45a9 9 0 0 1 9 9v53a9 9 0 0 1-9 9H17a9 9 0 0 1-9-9Z" fill="#7b4fb6" stroke="#1f1d1c" strokeWidth="2.5" strokeLinejoin="round" />
+    <rect x="8" y="33" width="104" height="62" rx="9" fill="#d9baff" stroke="#1f1d1c" strokeWidth="2.5" />
+    <text x="60" y="71" textAnchor="middle" fontSize="17" fill="#1f1d1c" style={display}>proyectos</text>
   </svg>
 );
-const STAMP = (
-  <svg viewBox="0 0 120 120">
-    <circle cx="60" cy="60" r="57" fill="#fff" />
-    <circle cx="60" cy="60" r="51" fill="#6cc24a" />
-    <circle cx="60" cy="60" r="31" fill="none" stroke="#fff" strokeWidth="1.5" strokeDasharray="3 4" />
-    <defs><path id="sello-arco" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0" /></defs>
-    <text fontSize="13" fill="#173d08" letterSpacing=".6" style={text}><textPath href="#sello-arco">hecho en coquimbo · chile ·</textPath></text>
-    <text x="60" y="68" textAnchor="middle" fontSize="22" fill="#173d08" style={display}>30°S</text>
-  </svg>
-);
-const FLOPPY = (
-  <svg viewBox="0 0 110 110">
-    <path d="M8 14a8 8 0 0 1 8-8h70l18 18v72a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="#fff" stroke="#fff" strokeWidth="10" strokeLinejoin="round" />
-    <path d="M8 14a8 8 0 0 1 8-8h70l18 18v72a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="#ff7a1a" />
-    <rect x="28" y="6" width="50" height="30" rx="3" fill="#cfd3d6" />
-    <rect x="60" y="11" width="10" height="20" rx="2" fill="#7d8287" />
-    <rect x="20" y="54" width="70" height="44" rx="5" fill="#fff" />
-    <path d="M28 66h54M28 76h54M28 86h30" stroke="#e6e4e2" strokeWidth="2" />
-    <text x="55" y="82" textAnchor="middle" fontSize="18" fill="#1f1d1c" transform="rotate(-3 55 80)" style={display}>v2.0</text>
-  </svg>
-);
-const SMILE = (
-  <svg viewBox="0 0 100 100">
-    <circle cx="50" cy="50" r="48" fill="#fff" />
-    <circle cx="50" cy="50" r="42" fill="#ffd23f" />
-    <circle cx="36" cy="40" r="5" fill="#1f1d1c" />
-    <path d="M57 41q7-5 14 0" stroke="#1f1d1c" strokeWidth="5" strokeLinecap="round" fill="none" />
-    <path d="M31 59q19 18 38 0" stroke="#1f1d1c" strokeWidth="5" strokeLinecap="round" fill="none" />
-  </svg>
-);
+
 const CURSOR = (
-  <svg viewBox="0 0 24 34"><path d="M2 2v26l7-6 5 10 4-2-5-10h9z" fill="#1f1d1c" stroke="#fff" strokeWidth="2" strokeLinejoin="round" /></svg>
+  <svg viewBox="0 0 40 44">
+    <path d="M7 6v29l8-7 6 12 6-3-6-12h11Z" fill="#1f1d1c" stroke="white" strokeWidth="4.5" strokeLinejoin="round" />
+    <path d="m21 8 2-4m5 8 4-3m1 9 4-1" stroke="white" strokeWidth="6" strokeLinecap="round" />
+    <path d="m21 8 2-4m5 8 4-3m1 9 4-1" stroke="#3cb6dd" strokeWidth="2.5" strokeLinecap="round" />
+  </svg>
 );
 
 const STICKERS: { id: string; rotate: number; art: ReactNode }[] = [
   { id: "s-badge", rotate: -9, art: BADGE },
   { id: "s-folder", rotate: 7, art: FOLDER },
-  { id: "s-stamp", rotate: 14, art: STAMP },
-  { id: "s-floppy", rotate: 10, art: FLOPPY },
-  { id: "s-smile", rotate: -12, art: SMILE },
+  { id: "s-stamp", rotate: 14, art: <Image src="/brand/sello-coquimbo.svg" alt="" width={168} height={168} draggable={false} /> },
+  { id: "s-key", rotate: 10, art: <Image src="/brand/tecla.svg" alt="" width={128} height={128} draggable={false} /> },
+  { id: "s-smile", rotate: -12, art: <Image src="/brand/guino.svg" alt="" width={128} height={128} draggable={false} /> },
   { id: "s-cursor", rotate: -6, art: CURSOR },
 ];
 

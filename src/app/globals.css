@@ -239,7 +239,12 @@ input, textarea { caret-color: var(--mandarina); }
   font-size: clamp(2.875rem, 8.2vw, 6rem); font-weight: 800; line-height: .96; letter-spacing: -0.035em;
   max-width: 13ch; margin-inline: auto;
 }
-.hero h1 .wink, .lost h1 .wink { color: var(--acento-texto); }
+.hero-signoff { white-space: nowrap; }
+.hero-wink {
+  display: inline-block; width: .78em; height: auto; vertical-align: -.18em;
+  filter: var(--sticker-shadow);
+}
+.lost h1 .wink { color: var(--acento-texto); }
 .hero .lede { position: relative; z-index: 1; margin: 1.5rem auto 0; max-width: 40ch; }
 .hero .actions { position: relative; z-index: 2; justify-content: center; margin-top: 2rem; }
 .stickers { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
@@ -250,22 +255,22 @@ input, textarea { caret-color: var(--mandarina); }
 .sticker:active { cursor: grabbing; }
 /* En pantallas táctiles los stickers no se arrastran: el pulgar tiene que poder hacer scroll sobre ellos. */
 @media (pointer: coarse) { .sticker { touch-action: auto; pointer-events: none; cursor: auto; } }
-.sticker svg { display: block; width: 100%; height: auto; }
+.sticker svg, .sticker img { display: block; width: 100%; height: auto; }
 .s-badge  { width: clamp(124px, 15vw, 190px); left: 1%;  top: 13%; }
 .s-folder { width: clamp(82px, 10vw, 124px);  right: 4%; top: 9%; }
 .s-stamp  { width: clamp(88px, 9vw, 118px);   right: 23%; top: 1%; }
-.s-floppy { width: clamp(76px, 8.5vw, 108px); left: 8%;  bottom: 7%; }
+.s-key { width: clamp(76px, 8.5vw, 108px); left: 8%;  bottom: 7%; }
 .s-smile  { width: clamp(68px, 8vw, 100px);   right: 9%; bottom: 15%; }
-.s-cursor { width: 34px; left: calc(50% + 8.5rem); bottom: clamp(3.5rem, 7vw, 6rem); }
+.s-cursor { width: 34px; left: calc(50% + 8.5rem); bottom: clamp(2.5rem, 5vw, 4.5rem); }
 @media (min-width: 761px) and (max-width: 1100px) {
   .hero { padding-top: 10.5rem; }
-  .s-badge { top: 1.5rem; left: 0; } .s-folder { top: 2rem; } .s-stamp { top: .25rem; right: 30%; }
+  .s-badge { top: 1.5rem; left: 2%; } .s-folder { top: 2rem; } .s-stamp { top: .25rem; right: 30%; }
 }
 @media (max-width: 760px) {
   .hero { padding-top: 8.5rem; padding-bottom: 7rem; }
-  .s-badge { left: -3%; top: 1.5rem; } .s-folder { right: -1%; top: 2rem; }
+  .s-badge { left: 3%; top: 1.5rem; } .s-folder { right: 2%; top: 2rem; }
   .s-stamp, .s-cursor { display: none; }
-  .s-floppy { left: 0; bottom: .5rem; } .s-smile { right: 2%; bottom: 1rem; }
+  .s-key { left: 3%; bottom: .5rem; } .s-smile { right: 2%; bottom: 1rem; }
 }
 
 /* ---------- Conversación (burbujas tipo mensaje) ---------- */

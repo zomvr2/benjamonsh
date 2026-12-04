@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -22,7 +23,7 @@ export default function Home() {
 
         <section className="hero wrap">
           <Stickers />
-          <h1>hago webs y apps que funcionan, en días <span className="wink">;)</span></h1>
+          <h1>hago webs y apps que funcionan, en <span className="hero-signoff">días <Image src="/brand/guino.svg" alt="" width={128} height={128} className="hero-wink" /></span></h1>
           <p className="lede">Soy Benjamín, desarrollador independiente en Coquimbo. Me cuentas qué necesita tu negocio y lo construyo rápido y bien, sin intermediarios.</p>
           <div className="actions">
             <Link className="btn" href="/contacto">cuéntame tu proyecto</Link>
