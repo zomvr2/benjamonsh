@@ -1,12 +1,16 @@
+import { pageSocial, socialImage } from "@/lib/socialImages";
 import PageHead from "@/components/PageHead";
 import PostList from "@/components/blog/PostList";
 import TagList from "@/components/blog/TagList";
 import { getAllPosts, getAllTags } from "@/lib/blogFunctions";
 
+const description = "Artículos sobre programación, música, básquet y cultura.";
+
 export const metadata = {
   title: "Blog",
-  description: "Artículos sobre programación, música, básquet y cultura.",
+  description,
   alternates: { canonical: "/blog" },
+  ...pageSocial("Blog — benjamonsh", description, "/blog", socialImage("blog", "Blog de benjamonsh")),
 };
 
 export default function Blog() {

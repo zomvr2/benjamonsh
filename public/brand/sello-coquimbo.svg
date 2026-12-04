@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 168">
+  <defs><path id="borde" d="M84 84m-55 0a55 55 0 1 1 110 0a55 55 0 1 1-110 0"/></defs>
+  <circle cx="84" cy="84" r="81" fill="#fff"/>
+  <circle cx="84" cy="84" r="76" fill="none" stroke="#1f1d1c" stroke-width="3"/>
+  <text fill="#1f1d1c" font-family="system-ui,sans-serif" font-size="16" font-weight="800" letter-spacing="2.4"><textPath href="#borde" startOffset="50%" text-anchor="middle">· hecho en coquimbo · chile ·</textPath></text>
+  <circle cx="84" cy="84" r="37" fill="#ffd23f"/>
+  <g transform="translate(36 40) scale(.75)">
+  <circle cx="43" cy="50" r="7" fill="#1f1d1c"/>
+  <path d="M61 48q10-11 21-3M48 69q20 9 32-12" fill="none" stroke="#1f1d1c" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

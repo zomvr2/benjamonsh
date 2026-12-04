@@ -1,3 +1,4 @@
+import { pageSocial, socialImage } from "@/lib/socialImages";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -6,11 +7,13 @@ import ContactBand from "@/components/ContactBand";
 import { BIO, FACTS, FAQ, LEDE, PERSON, SKILLS, SUMMARY, aboutJsonLd } from "@/lib/about";
 import { PROJECTS, SOCIAL } from "@/lib/site";
 
+const description = SUMMARY;
+
 export const metadata = {
   title: "Sobre mí",
-  description: SUMMARY,
+  description,
   alternates: { canonical: "/sobre-mi" },
-  openGraph: { title: `Sobre mí — ${PERSON.name}`, description: SUMMARY, url: "/sobre-mi", type: "profile" },
+  ...pageSocial(`Sobre mí — ${PERSON.name}`, description, "/sobre-mi", socialImage("sobre-mi", "Hola, me llamo benja. Benjamín Delgado, Coquimbo, Chile"), "profile"),
 };
 
 export default function SobreMi() {

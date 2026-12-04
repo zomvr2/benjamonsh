@@ -1,3 +1,4 @@
+import { socialImage } from "@/lib/socialImages";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
   const { title, description, cover, tags, date, updated, slug } = post;
+  const image = cover ? { url: cover, alt: title } : socialImage("articulo", title, slug);
   return {
     title,
     description,
@@ -36,9 +38,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       modifiedTime: updated || date,
       authors: ["Benjamín Delgado"],
       tags,
-      images: cover ? [{ url: cover, alt: title }] : [],
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title, description, creator: "@benjamonsh", images: cover ? [cover] : [] },
+    twitter: { card: "summary_large_image", title, description, creator: "@benjamonsh", images: [image] },
   };
 }
 

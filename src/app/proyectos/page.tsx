@@ -1,13 +1,17 @@
+import { pageSocial, socialImage } from "@/lib/socialImages";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHead from "@/components/PageHead";
 import ProjectList from "@/components/ProjectList";
 
+const description = "Sitios web y apps móviles que he desarrollado.";
+
 export const metadata = {
   title: "Proyectos",
-  description: "Sitios web y apps móviles que he desarrollado.",
+  description,
   alternates: { canonical: "/proyectos" },
+  ...pageSocial("Proyectos — benjamonsh", description, "/proyectos", socialImage("proyectos", "Proyectos de benjamonsh con una captura de Auticuidado")),
 };
 
 export default function Proyectos() {

@@ -1,3 +1,4 @@
+import { pageSocial, socialImage } from "@/lib/socialImages";
 import "@/app/globals.css";
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/google";
@@ -25,20 +26,12 @@ export const metadata: Metadata = {
   publisher: "benjamonsh",
   formatDetection: { email: false, address: false, telephone: false },
   alternates: { canonical: "/" },
-  openGraph: {
-    title: "benjamonsh — Webs y apps que funcionan, en días",
+  ...pageSocial(
+    "benjamonsh — Webs y apps que funcionan, en días",
     description,
-    url: SITE_URL,
-    siteName: "benjamonsh",
-    locale: "es_CL",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "benjamonsh — Webs y apps que funcionan, en días",
-    description,
-    creator: "@benjamonsh",
-  },
+    SITE_URL,
+    socialImage("inicio", "Webs y apps que funcionan, en días. benjamonsh, Coquimbo, Chile"),
+  ),
   robots: {
     index: true,
     follow: true,

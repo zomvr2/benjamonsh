@@ -1,3 +1,4 @@
+import { pageSocial, socialImage } from "@/lib/socialImages";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -14,10 +15,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const tag = decodeURIComponent((await params).tag);
+  const title = `#${tag}`;
+  const description = `Artículos sobre ${tag}.`;
+  const url = `/blog/tags/${encodeURIComponent(tag)}`;
   return {
-    title: `#${tag}`,
-    description: `Artículos sobre ${tag}.`,
-    alternates: { canonical: `/blog/tags/${encodeURIComponent(tag)}` },
+    title,
+    description,
+    alternates: { canonical: url },
+    ...pageSocial(`${title} — benjamonsh`, description, url, socialImage("etiqueta", description, tag)),
   };
 }
 

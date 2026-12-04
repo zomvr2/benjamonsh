@@ -1,13 +1,17 @@
+import { pageSocial, socialImage } from "@/lib/socialImages";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHead from "@/components/PageHead";
 import ContactForm from "@/components/ContactForm";
 import { EMAIL } from "@/lib/site";
 
+const description = "Cuéntame tu proyecto de sitio web o app móvil y te respondo con una propuesta concreta.";
+
 export const metadata = {
   title: "Contacto",
-  description: "Cuéntame tu proyecto de sitio web o app móvil y te respondo con una propuesta concreta.",
+  description,
   alternates: { canonical: "/contacto" },
+  ...pageSocial("Contacto — benjamonsh", description, "/contacto", socialImage("inicio", "Webs y apps que funcionan, en días. benjamonsh, Coquimbo, Chile")),
 };
 
 export default function Contacto() {
