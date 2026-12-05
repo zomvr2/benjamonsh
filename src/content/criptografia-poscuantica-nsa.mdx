@@ -1,0 +1,120 @@
+---
+title: "Criptografía poscuántica: la alerta de la NSA, explicada"
+description: "La NSA y nueve tecnológicas piden migrar ya a criptografía poscuántica tras hallazgos de laboratorios de IA. Qué se sabe, Bitcoin y qué cambia."
+date: "2026-12-04"
+cover: "/media/blog/criptografia-poscuantica-nsa/portada.jpg"
+coverCredit: "National Security Agency, dominio público, vía Wikimedia Commons"
+coverSource: "https://commons.wikimedia.org/wiki/File:National_Security_Agency_headquarters,_Fort_Meade,_Maryland.jpg"
+color: "violeta"
+tags: ["nsa", "criptografia", "bitcoin", "inteligencia-artificial", "tecnologia"]
+---
+
+La NSA y otras dos agencias de Estados Unidos pidieron el miércoles 2 de diciembre de 2026 acelerar la migración a criptografía poscuántica, después de que empresas de inteligencia artificial les informaran descubrimientos que afectan a parte del cifrado que se usa hoy. Ese mismo día, nueve gigantes tecnológicos firmaron una declaración de apoyo. En las horas siguientes Bitcoin se desplomó y Coinbase declaró un "Code Red" interno.
+
+Hay mucho ruido alrededor, así que aquí va ordenado: qué dijo el gobierno, qué firmaron las empresas, qué tiene que ver la IA, por qué se cayó Bitcoin y qué significa para alguien que solo usa el celular y el banco. Datos a 4 de diciembre de 2026.
+
+## Qué pasó con la NSA y la criptografía poscuántica
+
+**La respuesta corta:** la NSA, la agencia de ciberseguridad CISA y la Oficina del Director Nacional de Ciberseguridad (ONCD) de la Casa Blanca dijeron que empresas de IA "han revelado descubrimientos" que "afectan la seguridad de parte de la criptografía en uso". Al mismo tiempo aclararon que esos avances "no representan una amenaza inmediata y generalizada". El mensaje es: no hay pánico, pero hay que apurar el cambio.
+
+Según [NBC News](https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556), la NSA publicó dos textos ese miércoles. En el primero habló de una "amenaza significativa para los sistemas criptográficos que protegen información sensible". El segundo, firmado junto a CISA y la ONCD, es el que matiza que no se trata de un peligro inmediato. [Cloudflare](https://blog.cloudflare.com/project-quantum-leap/) cita ese mismo comunicado conjunto, que pide a la industria y al gobierno "actualizar con rapidez" la infraestructura digital.
+
+Lo que ningún comunicado oficial dice es **qué se descubrió exactamente ni quién lo descubrió**. NBC citó a una persona familiarizada con el tema que habló de "un laboratorio de IA de frontera", sin nombrarlo, cuyos hallazgos acortarían los plazos para atacar dos esquemas muy usados: P-256 y Curve25519. La misma fuente reconoció que nadie sabe cuándo podría pasar eso en la práctica.
+
+Para los sistemas de seguridad nacional el tono fue más duro: según [HackerNoon](https://hackernoon.com/nsa-flags-p-256-and-x25519-after-ai-labs-disclose-cryptography-discoveries), la NSA les ordenó "acelerar de inmediato" la transición y publicó una guía de siete páginas con acciones concretas.
+
+## La declaración conjunta de las tecnológicas
+
+La declaración se publicó el 2 de diciembre en [el sitio de Anthropic](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) y es corta: un solo párrafo. Las empresas dicen que apoyan "con fuerza" la guía del gobierno de Estados Unidos para pasar a los algoritmos de los estándares de criptografía poscuántica del NIST (el instituto de estándares de EE. UU.) y acelerar esa migración "lo antes posible". Agregan que están trabajando para ayudar a organizaciones y gobiernos a hacer el cambio en todo internet.
+
+Quiénes firman, según la página original:
+
+| Empresa | Qué hace en esto |
+| --- | --- |
+| Amazon | Nube (AWS) y servicios web |
+| Anthropic | Laboratorio de IA, publicó la declaración |
+| Apple | Sistemas operativos y mensajería |
+| Cloudflare | Red que protege buena parte del tráfico web |
+| Google | Navegador, nube y buscador |
+| Meta | WhatsApp, Instagram y Facebook |
+| Microsoft | Windows y nube (Azure) |
+| OpenAI | Laboratorio de IA |
+| Oracle | Bases de datos y nube |
+
+Varios medios, entre ellos NBC y [Fortune](https://fortune.com/2026/12/03/amazon-apple-openai-anthropic-and-other-top-ai-and-tech-companies-urge-moving-to-stronger-encryption-as-soon-as-possible-in-rare-joint-statement/), hablaron de ocho firmantes sin Meta. La página de la declaración, revisada el 4 de diciembre, muestra nueve.
+
+La declaración no menciona plazos ni algoritmos específicos. Lo raro es otra cosa: un experto en IA y seguridad nacional le dijo a NBC que es "muy inusual" ver a tantas empresas firmar juntas justo cuando la NSA está levantando alertas en público.
+
+## Qué es la criptografía poscuántica y por qué importa
+
+Casi todo lo que haces en internet va cifrado: el candado del navegador, WhatsApp, la app del banco, las firmas de las actualizaciones del sistema. Gran parte de ese cifrado descansa en dos familias de matemática: **RSA y las curvas elípticas** (como P-256 o Curve25519).
+
+Esas dos familias tienen un problema conocido hace décadas: un computador cuántico lo bastante grande podría romperlas. Ese computador todavía no existe, pero la información que se intercepta hoy podría guardarse y descifrarse años después. Por eso el NIST terminó en 2024 sus primeros estándares poscuánticos, con algoritmos como **ML-KEM** (para acordar claves) y **ML-DSA** (para firmas), basados en un tipo de problema matemático llamado retículos.
+
+Lo nuevo de esta semana es que la presión ya no viene solo de los computadores cuánticos. Viene de modelos de IA que están encontrando resultados matemáticos que los humanos no habían visto.
+
+## Qué tiene que ver la inteligencia artificial
+
+Aquí conviene separar dos cosas que se mezclaron en redes.
+
+**Uno: los papers de Anthropic sobre retículos.** Según [Blockhead](https://www.blockhead.co/2026/12/04/bitcoin-dodged-the-anthropic-scare-but-lattice-crypto-may-not/), el 30 de noviembre Anthropic publicó cuatro papers con resultados encontrados por modelos Claude no lanzados, entre ellos un algoritmo cuántico para ciertos retículos estructurados, la base de ML-KEM y ML-DSA. Anthropic dijo en X que los resultados "no tienen consecuencias prácticas en el mundo real para los sistemas de seguridad actuales", según cita NBC. Un grupo de 21 criptógrafos que revisó el trabajo calificó de "galácticos" los recursos que haría falta para usarlo contra esos estándares, y recomendó seguir migrando igual.
+
+**Dos: lo que preocupa a la NSA.** El comunicado del gobierno no nombra ni empresa ni algoritmo. La lectura que más circuló es la del criptógrafo Filippo Valsorda: como la guía de inventario de la NSA pide ubicar todas las curvas elípticas salvo P-384 y P-521, él interpreta que las curvas de 256 bits, como P-256 y Curve25519, estarían "probablemente rotas o mucho más débiles de lo que creíamos", de acuerdo con Blockhead.
+
+No todos lo leen así. También según Blockhead, Rob Joyce, que trabajó 34 años en la NSA, respondió que "no hay una ruptura de RSA" y que la criptografía de curvas elípticas "sigue siendo sólida". Para él, la alerta es "un llamado estratégico" y no una emergencia táctica. Ninguna autoridad ha confirmado públicamente una debilidad concreta en P-256 o Curve25519.
+
+## Por qué se cayó Bitcoin y el "Code Red" de Coinbase
+
+Bitcoin protege sus fondos con firmas de curva elíptica (la curva secp256k1, de 256 bits), así que el mercado reaccionó rápido. Según [Fortune](https://fortune.com/2026/12/03/bitcoin-anthropic-coinbase-ai-encryption/), el precio cayó casi un 15 % después de las alertas del miércoles, desde cerca de US$60.000 a poco menos de US$51.000, y repuntó levemente el jueves en la tarde. Blockhead lo ubicaba cerca de US$53.200 en las horas asiáticas de este viernes 4 de diciembre.
+
+El jueves 3 en la mañana, Brian Armstrong, CEO de Coinbase, compartió un memo interno que declara un "Code Red" para acelerar sus protecciones poscuánticas, según Fortune. De acuerdo con [Tech Times](https://www.techtimes.com/articles/332235/20261204/coinbase-declares-quantum-code-red-hash-signatures-dodge-anthropic-math-complicate-key-splitting.htm), es un sprint hasta fin de año en el que los equipos de criptografía pueden pedir ayuda a cualquier empleado.
+
+Ojo con un detalle: los papers de Anthropic tratan sobre retículos, y Bitcoin no usa retículos. Un criptógrafo de Coinbase le dijo a Fortune que "la criptografía y los activos blockchain no están en riesgo hoy". La preocupación real del mercado viene de la otra lectura, la de las curvas de 256 bits. Este artículo no es consejo financiero: solo cuenta lo que pasó.
+
+## Cómo reaccionaron Cloudflare y otros gobiernos
+
+La reacción más concreta fue la de Cloudflare. El 3 de diciembre anunció en [su blog](https://blog.cloudflare.com/project-quantum-leap/) que será completamente poscuántica en 2027, "dos años antes de lo que habíamos planeado" (la meta anterior era 2029). Su plan:
+
+- **Fines de 2026**: todos los componentes clave de su sistema soportan criptografía poscuántica.
+- **Primer trimestre de 2027**: listos para emitir certificados poscuánticos, gratis.
+- **Segundo trimestre de 2027**: interfaces internas y de clientes con TLS, SSH y JWT poscuánticos.
+- **Durante 2027**: todos sus productos e infraestructura, y obligación para sus proveedores críticos.
+
+Cloudflare también informó que el 73 % de las conexiones generadas por navegadores hacia su red ya usan cifrado poscuántico. Su CEO, Matthew Prince, fue directo en X: "No ignoren esto. No lo subestimen", según NBC.
+
+Fuera de Estados Unidos, NBC recogió reacciones de varios gobiernos. El ministro de Asuntos Digitales de Polonia firmó una recomendación para un plan nacional de migración. La agencia australiana ASD dijo que las alertas refuerzan la necesidad de acelerar. El NCSC británico y la agencia alemana de ciberseguridad pidieron avanzar rápido, aunque Alemania no ve una amenaza inmediata a gran escala.
+
+## Qué significa para ti
+
+Si no administras servidores, **no tienes que hacer nada de urgencia**. El cambio lo hacen los que construyen el software: navegadores, sistemas operativos, apps de mensajería, bancos y nubes. Varios ya van adelantados: Apple, por ejemplo, agregó protección poscuántica a iMessage en 2024, según [MacRumors](https://www.macrumors.com/2026/12/03/apple-backs-warning-ai-threat-encryption/).
+
+Lo útil para cualquiera:
+
+- **Mantén todo actualizado**: navegador, sistema del celular y apps. Ahí llegan los algoritmos nuevos.
+- **Desconfía de quien venda pánico**: ningún comunicado oficial dice que tu WhatsApp o tu banco estén rotos hoy.
+- **Si tienes criptomonedas**, lo sensato es informarte por los canales oficiales de tu plataforma y no por cadenas de redes sociales.
+
+Si trabajas en desarrollo o administras sistemas, la tarea es otra: hacer un inventario de dónde usas RSA y curvas elípticas (certificados, firmas, VPN, SSH, firmware) y priorizar lo que guarda datos por muchos años. Lo que se firma hoy en hardware difícil de actualizar es lo más delicado.
+
+## Preguntas frecuentes
+
+### ¿Rompieron el cifrado de internet?
+
+No, según la información pública. El comunicado de la NSA, CISA y la ONCD dice que los descubrimientos afectan a parte de la criptografía actual, pero que no son una amenaza inmediata ni generalizada.
+
+### ¿Qué empresa de IA hizo el descubrimiento que preocupa a la NSA?
+
+No se ha dicho oficialmente. NBC habló de un laboratorio de IA de frontera sin nombrarlo. Anthropic publicó por su cuenta papers sobre retículos el 30 de noviembre, pero ese trabajo es distinto y la empresa dijo que no tiene consecuencias prácticas hoy.
+
+### ¿Bitcoin está en riesgo?
+
+Coinbase dice que no hoy. Bitcoin usa una curva elíptica de 256 bits, así que la discusión sobre esas curvas le toca de cerca, pero no hay confirmación pública de un ataque práctico.
+
+## En resumen
+
+- El 2 de diciembre de 2026, la NSA, CISA y la ONCD pidieron acelerar la migración a criptografía poscuántica por descubrimientos de empresas de IA.
+- Nueve tecnológicas, incluidas Apple, Google, Meta, Microsoft, OpenAI y Anthropic, firmaron una declaración de apoyo.
+- El gobierno aclaró que no hay una amenaza inmediata y generalizada, pero no detalló qué se descubrió.
+- Bitcoin cayó cerca de un 15 %, Coinbase declaró un Code Red y Cloudflare adelantó su plan poscuántico a 2027.
+
+Si te interesa cómo se mueven las grandes de la IA, revisa lo que presentó Amazon con [Ergo, su modelo abierto de AWS](/blog/amazon-ergo-reinvent-2026), o sigue todo lo de [inteligencia artificial](/blog/tags/inteligencia-artificial) y [tecnología](/blog/tags/tecnologia) en el blog. Esta historia va a seguir moviéndose ;)
