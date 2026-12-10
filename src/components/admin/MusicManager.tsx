@@ -258,7 +258,7 @@ export default function MusicManager({ initial, initialSha, error }: { initial: 
         )}
 
         <div className="strip" style={{ marginTop: "1.5rem" }}>
-          <span>Desde Last.fm</span>
+          <span>Desde stats.fm</span>
           <button type="button" className="linkish" onClick={refreshRecent} disabled={!recent}>Actualizar</button>
         </div>
         {!recent && <p className="hint" style={{ padding: ".75rem 0" }}><span className="spin" /> Cargando lo último que escuchaste…</p>}
@@ -275,7 +275,7 @@ export default function MusicManager({ initial, initialSha, error }: { initial: 
                 </div>
                 {keys.has(favoriteKey(t))
                   ? <span className="badge badge--publicado">En la lista</span>
-                  : <button type="button" className="btn btn--line btn--sm" onClick={() => setDraft({ name: t.name, artists: t.artists, image: t.image })}>Agregar</button>}
+                  : <button type="button" className="btn btn--line btn--sm" onClick={() => setDraft({ name: t.name, artists: t.artists, image: t.image, spotifyId: t.spotifyId })}>Agregar</button>}
               </li>
             ))}
           </ul>

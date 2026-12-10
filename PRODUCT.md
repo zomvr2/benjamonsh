@@ -21,7 +21,7 @@ Una sola persona, directa con cada cliente, sin intermediarios: webs y apps que 
 ## Operating Context
 
 - Next.js 16 (App Router), MDX, Tailwind 4, desplegado en Vercel desde la rama `master`.
-- Páginas públicas: inicio, sobre mí, proyectos, blog (+ etiquetas), contacto, enlaces (con «Escuchando ahora» de Last.fm y canciones favoritas), 404, llms.txt.
+- Páginas públicas: inicio, sobre mí, proyectos, blog (+ etiquetas), contacto, enlaces (con «Escuchando ahora» de stats.fm y canciones favoritas), 404, llms.txt.
 - Panel privado `/admin` para escribir y programar artículos, subir medios y gestionar la música favorita.
 - `/benjapuntos`: área privada con login (puntos y ofertas canjeables) para un grupo cerrado de usuarios.
 - Contenido editable en `src/lib/site.ts`, `src/lib/about.ts`, `src/content/*.mdx` y `src/data/favoritas.json`.

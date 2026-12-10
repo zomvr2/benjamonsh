@@ -83,7 +83,7 @@ export default function NowPlaying({ favorites = [] }: { favorites?: FavoriteTra
             <span className="now-eq" aria-hidden="true"><i /><i /><i /></span>
             escuchando ahora
           </h2>
-          <span className="now-tag">{fav ? "favorita" : "last.fm"}</span>
+          <span className="now-tag">{fav ? "favorita" : "stats.fm"}</span>
         </div>
         <div aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
@@ -102,7 +102,7 @@ export default function NowPlaying({ favorites = [] }: { favorites?: FavoriteTra
     );
   }
 
-  // Nada sonando (o Last.fm caído): mostramos una favorita.
+  // Nada sonando (o stats.fm caído): mostramos una favorita.
   if (status === "loading" || pick === null || !favCount) return null;
   const fav = favorites[pick % favCount];
   const another = () => {

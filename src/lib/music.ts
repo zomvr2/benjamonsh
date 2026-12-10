@@ -19,12 +19,11 @@ export interface TrackInfo {
   artists: string;
   album: string;
   image: string;
-  /** Página de la canción en Last.fm. */
-  lastfmUrl: string;
+  spotifyId?: string;
 }
 
 export interface NowPlayingData {
-  /** Canción que suena ahora (Last.fm la marca como «now playing»), o null. */
+  /** Canción que suena ahora según stats.fm, o null. */
   track: TrackInfo | null;
   fetchedAt: number;
 }
@@ -61,7 +60,7 @@ const firstArtist = (s: string) => normalizeTitle(s.split(/,|&| feat\.? | ft\.? 
 /** Clave estable de una favorita (para React y para evitar duplicados). */
 export const favoriteKey = (f: Pick<FavoriteTrack, "name" | "artists">) => `${firstArtist(f.artists)}|${normalizeTitle(f.name)}`;
 
-/** ¿La canción de Last.fm es una de las favoritas? Compara título y artista principal. */
+/** ¿La canción que suena es una de las favoritas? Compara título y artista principal. */
 export function findFavorite(track: Pick<TrackInfo, "name" | "artists">, favorites: FavoriteTrack[]): FavoriteTrack | undefined {
   const name = normalizeTitle(track.name);
   const artist = normalizeTitle(track.artists);

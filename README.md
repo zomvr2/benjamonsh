@@ -47,15 +47,14 @@ En local, `npm run dev` con `ADMIN_PASSWORD` y `ADMIN_SECRET` en `.env.local` y 
 
 ## Música (`/admin/musica` y «Escuchando ahora»)
 
-La página `/enlaces` muestra lo que suena en tu cuenta de **Last.fm** (se consulta cada 10 s
-desde `/api/now-playing`, sin exponer la API key). Si no suena nada, aparece una de tus favoritas.
+La página `/enlaces` muestra lo que suena en tu perfil de **stats.fm** (`benjamonsh`, se consulta
+cada 10 s desde `/api/now-playing`). No usa claves. Si no suena nada, aparece una de tus favoritas.
 
-1. Crea una API key gratis en https://www.last.fm/api/account/create.
-2. Agrega en Vercel `LASTFM_API_KEY` y `LASTFM_USER` (tu usuario de Last.fm).
-3. Conecta Spotify a Last.fm (Last.fm → Settings → Applications → Spotify) para que registre lo que escuchas.
+Requisitos: Spotify conectado en stats.fm y «currently playing» / «recently played» públicos en
+la privacidad del perfil. Es una API pública no oficial.
 
 En `/admin/musica` agregas favoritas pegando un enlace de Spotify o desde tus escuchas recientes
-de Last.fm, les pones una frase propia y las ordenas. Se guardan en `src/data/favoritas.json`
+de stats.fm, les pones una frase propia y las ordenas. Se guardan en `src/data/favoritas.json`
 (un commit, igual que los artículos). Una favorita se reconoce por título y artista.
 
 ## Publicar un artículo a mano

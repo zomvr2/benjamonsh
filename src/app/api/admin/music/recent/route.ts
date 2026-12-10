@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { guard } from "@/lib/admin/auth";
-import { getRecent } from "@/lib/lastfm";
+import { getRecent } from "@/lib/statsfm";
 
 export const dynamic = "force-dynamic";
 
