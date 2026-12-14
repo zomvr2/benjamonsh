@@ -1,145 +1,64 @@
 ---
-title: "Arma tu estudio de series animadas con Claude Code y ElevenLabs"
-description: "Manual desde cero para instalar Claude Code, usar una skill en Claude o ChatGPT y producir un piloto vertical con Blender y ElevenLabs."
+title: "Arma tu estudio de series animadas con Claude Desktop y ElevenLabs"
+description: "Abre el kit en la pestaña Code de Claude Desktop y produce tu primer video vertical en Windows con Blender y voces de ElevenLabs."
 date: "2026-12-14"
 color: "violeta"
-tags: ["claude-code", "chatgpt", "elevenlabs", "blender", "tutorial"]
+tags: ["claude-code", "elevenlabs", "blender", "tutorial"]
 ---
 
-Puedes empezar con un personaje, una escena y una decisión para el público. Para probar el flujo completo preparé **La luz del barrio**, un piloto en que Lina tiene tres noches para devolverle la luz a la plaza. En este manual vas a instalar Claude Code, configurar una voz y sacar un MP4 que puedas compartir.
+**La luz del barrio** es un piloto animado en el que Lina tiene tres noches para devolverle la luz a la plaza. Vas a producir su primer episodio en Windows desde la pestaña **Code** de Claude Desktop. Tú das las instrucciones en la conversación y revisas el video. Claude ejecuta las herramientas que generan las voces, animan la escena y preparan el MP4.
 
-- [Descargar la skill para Claude, ChatGPT y Codex](/descargas/estudio-series/estudio-series-skill.zip)
-- [Descargar el estudio con el piloto y sus archivos](/descargas/estudio-series/estudio-series-inicio.zip)
+[Descarga el kit de inicio con el piloto y la skill](/descargas/estudio-series/estudio-series-inicio.zip). La skill contiene las instrucciones que Claude sigue para producir y revisar cada episodio.
 
-La **skill** le explica al asistente cómo trabajar. El **estudio** contiene los archivos, las plantillas y los comandos que construyen el episodio. Claude Code puede trabajar en la carpeta de tu computador. En el chat web puedes preparar un guion, una ficha, el JSON de voces o una revisión. Para generar las voces del piloto y exportar el MP4, usa la terminal del computador donde instalaste el estudio.
+## 1. Abre el estudio en Claude Desktop
 
-## 1. Instala Claude Code
+1. Descarga e instala [Claude Desktop para Windows](https://claude.com/download). Inicia sesión con una cuenta de Claude que tenga acceso a **Code**, como una suscripción Pro, y abre esa pestaña en la barra lateral.
+2. Extrae el ZIP en Documentos. La carpeta `estudio-series-inicio` debe contener `estudio.py` y la carpeta `.claude`, que ya incluye la skill.
+3. En **Code**, crea una sesión. En el selector de entorno elige tu equipo en **Local**. Junto a ese selector, elige **Open folder…** y selecciona `estudio-series-inicio`.
+4. En el selector de permisos elige **Manual** si quieres revisar los cambios y las ejecuciones antes de aprobarlos.
 
-Abre **PowerShell** en Windows o **Terminal** en macOS o Linux. Una terminal es la ventana donde escribes comandos. Pega una línea a la vez y pulsa Enter. El símbolo `~` representa tu carpeta personal.
+[Guía oficial de Claude Desktop](https://code.claude.com/docs/en/desktop-quickstart).
 
-En Windows, instala Claude Code y Git con WinGet. Git también te servirá para guardar versiones del estudio.
+## 2. Prepara las herramientas del piloto
 
-```powershell
-winget install --id Anthropic.ClaudeCode -e
-winget install --id Git.Git -e
-```
+Instala [Python 3 para Windows](https://www.python.org/downloads/windows/) y [Blender](https://www.blender.org/download/) con sus instaladores. Si el de Python ofrece **Add Python to PATH**, márcalo para que Claude pueda encontrarlo. Cierra y vuelve a abrir Claude Desktop después de instalar programas. El piloto usa fuentes de Windows.
 
-En macOS o Linux, puedes usar el instalador oficial. Si ya usas Homebrew en macOS, también está `brew install --cask claude-code`. [Instalación oficial de Claude Code](https://code.claude.com/docs/en/quickstart)
+Pega este mensaje en la conversación de **Code**:
 
-```bash
-curl -fsSL https://claude.ai/install.sh | bash
-```
+> Usa la skill estudio-series. Confirma que abrí la carpeta correcta y que aparece el piloto La luz del barrio. Comprueba si Python, Blender, FFmpeg, FFprobe y Pillow están disponibles. Si faltan FFmpeg y FFprobe, proponme instalar el paquete Gyan.FFmpeg con WinGet. Si falta Pillow, proponme instalarlo con Python. Si no encuentras Blender, dime cómo localizar el archivo blender.exe y usar su ruta. Todavía no generes voces ni renders.
 
-Cierra la terminal, abre una nueva y ejecuta `claude --version`. Si el comando sigue sin aparecer, revisa `claude doctor` cuando el ejecutable ya esté en el PATH o sigue las instrucciones de instalación para añadirlo. La primera vez que abras `claude`, inicia sesión en la pestaña que aparece. Para empezar usa una cuenta con acceso a Claude Code y selecciona tu suscripción si esa es tu modalidad. La opción Claude Console usa facturación de API. [Configuración y autenticación](https://code.claude.com/docs/en/setup)
+Revisa cualquier solicitud de instalación antes de aprobarla. Si Claude acaba de instalar FFmpeg y aún no lo encuentra, cierra la app por completo, vuelve a abrirla y repite la comprobación. Si WinGet no está disponible, descarga una versión completa desde [FFmpeg para Windows](https://ffmpeg.org/download.html), extráela y pídele a Claude que te guíe para agregar la carpeta `bin` a la variable `Path` de tu usuario. Si Claude no encuentra la skill, comprueba que estás en la carpeta que contiene `estudio.py` y abre una sesión nueva allí.
 
-## 2. Prepara la carpeta y las herramientas
+## 3. Configura la voz de Lina
 
-Extrae las dos descargas. Mueve la carpeta `estudio-series-inicio` a Documentos o a la carpeta donde guardes tus proyectos. Luego ábrela en PowerShell con `cd` y su ruta entre comillas. En el Explorador de Windows también puedes abrir la carpeta, escribir `powershell` en la barra de direcciones y pulsar Enter. `Get-ChildItem` debería mostrar `estudio.py`.
+1. En ElevenLabs, abre [API Keys](https://elevenlabs.io/app/developers/api-keys) y crea una clave con permiso de texto a voz. Puedes fijar un límite de créditos para esa clave. [Permisos de las claves de ElevenLabs](https://elevenlabs.io/docs/overview/administration/workspaces/api-keys).
+2. En **Code**, abre el selector de entorno y pasa el cursor sobre tu equipo en **Local**. Si aparece el engranaje, ábrelo, añade `ELEVENLABS_API_KEY=` seguido de tu clave y guarda con **Save changes**. Si no aparece, elige **New environment → Local**, añade la carpeta del estudio y guarda la variable en **Environment variables**. Abre una sesión nueva en el entorno que configuraste. Pega la clave solo en ese formulario y reserva el chat para el ID de la voz. [Variables de entorno en Claude Desktop](https://code.claude.com/docs/en/desktop#environment-variables-in-local-sessions).
+3. En ElevenLabs, abre **My Voices**, elige una voz disponible para tu cuenta y selecciona **⋯ → Copy voice ID**. En la conversación de **Code**, pega el ID con este pedido. [Dónde encontrar el ID de una voz](https://elevenlabs.io/docs/help-center/technical/how-do-i-find-the-voice-id-of-my-voices-via-the-website-and-api).
 
-El piloto de producción está preparado para **Windows**, con las fuentes del sistema que usa el editor. Puedes instalar Claude Code y preparar los materiales en macOS o Linux. Para ejecutar allí todo el kit, adapta las rutas de fuentes de `motor/editar.py` y, si usas el efecto POV, también las de `motor/diseno.py`.
+> Configura este ID como la voz de Lina en el día 1 de La luz del barrio: [pega aquí el ID]. Confirma que el estudio puede leer la credencial de ElevenLabs sin mostrar su valor ni hacer una solicitud a la API.
 
-En Windows instala [Python 3](https://www.python.org/downloads/) con el ejecutable disponible en el PATH y [Blender](https://www.blender.org/download/). Para FFmpeg usa la siguiente línea o un binario de la [página oficial de descargas](https://ffmpeg.org/download.html) que incluya `ffprobe`, `libx264` y el filtro `subtitles`.
+Consulta tu saldo antes de generar las tomas. Si vas a monetizar el video, comprueba que tu plan permita el uso comercial del audio. [Planes y licencias de ElevenLabs](https://elevenlabs.io/docs/overview/administration/billing).
 
-```powershell
-winget install --id Gyan.FFmpeg -e
-```
+## 4. Genera y revisa tu primer video
 
-Abre otra terminal en el estudio para verificar las herramientas e instalar Pillow, que el editor usa para medir y dibujar texto.
+Pega este mensaje en **Code** y revisa las solicitudes de ejecución que aparezcan:
 
-```powershell
-python --version
-ffmpeg -version
-ffprobe -version
-python -m pip install Pillow
-python estudio.py lista
-```
+> Usa la skill estudio-series y produce el día 1 de La luz del barrio. Prepara el personaje, genera solo las tomas de ElevenLabs que falten, anima la escena y exporta un MP4 en calidad borrador. Pasa la revisión técnica sin transcripción automática. Cuando termines, dime dónde abrir el MP4 y la hoja de imágenes. Si falla una fase, dime cuál antes de continuar.
 
-Si Blender está fuera del PATH, apunta la variable `BLENDER` al ejecutable que instalaste. Ajusta la versión en este ejemplo según tu carpeta real.
+En el Explorador de archivos, abre `series/la-luz-del-barrio/dias/dia-01/render/` dentro del estudio. Reproduce `capitulo_01.mp4` y abre `hoja.jpg` para revisar varios momentos de la escena de una vez. Escucha la voz y comprueba que los rótulos se lean a tamaño de teléfono.
 
-```powershell
-$env:BLENDER = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
-& $env:BLENDER --version
-```
+Si hay que corregir una frase, dile a Claude cuál y pídele que regenere solo esa toma y actualice el video. Para corregir un rótulo, pídele que vuelva a editar con los fotogramas que ya tiene. Cuando estés conforme, envía el último pedido:
 
-## 3. Instala la skill donde vayas a trabajar
+> Exporta la versión final del día 1 en calidad completa. Conserva las tomas de voz aprobadas y vuelve a comprobar el MP4.
 
-**Claude Code.** Mueve la carpeta `estudio-series` que venía en el ZIP a `.claude/skills/` dentro del estudio. La ruta final debe ser `.claude/skills/estudio-series/SKILL.md`. Si la carpeta `.claude/skills` todavía no existe, créala. Abre `claude` desde la raíz del estudio y escribe `/estudio-series` seguido del pedido. Para instalarla en todos tus proyectos, usa la carpeta `~/.claude/skills/`. [Skills de Claude Code](https://code.claude.com/docs/en/skills)
+El render puede tardar según tu equipo. Si se interrumpe, pídele a Claude que revise los fotogramas existentes y retome desde el primer fotograma que falta.
 
-**Claude web.** En **Customize → Skills**, abre el menú para crear una skill y elige **Upload a skill**. Sube el ZIP. Habilita la ejecución de código si Claude te la pide. Busca la skill por su nombre o pídela en el mensaje. [Skills en Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+## 5. Crea tu propia serie
 
-**ChatGPT web.** Si tu espacio tiene Skills habilitadas, busca **Plugins → Skills → Add → Upload from your computer** y sube el ZIP. Al momento de publicar esta guía el acceso depende del plan y del administrador del espacio. Si la opción no aparece, adjunta `SKILL.md` y los Markdown de `references/` relevantes para el pedido y di «Usa estos archivos como instrucciones para este chat». [Skills en ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+Abre otra sesión de **Code** en la carpeta del estudio. Elige el modelo en el selector bajo la caja del mensaje y pídele que trabaje con un día a la vez. Empieza con un personaje, un problema visible y una decisión que el público pueda tomar.
 
-**Codex.** Copia la carpeta extraída a `.agents/skills/estudio-series/` en la raíz del estudio. Abre una sesión allí e invoca `$estudio-series`. [Skills en Codex](https://learn.chatgpt.com/docs/build-skills)
+> Usa la skill estudio-series. Crea una serie vertical de tres episodios llamada Tres noches en la plaza. Prepara la ficha, el elenco y el guion del primer día. Quiero revisar el guion antes de generar voces o renders.
 
-## 4. Consigue tu API key y el ID de la voz
+Si publicas varios episodios, guarda la retención y los comentarios en `estadisticas.csv`. Cambia una cosa por episodio para poder evaluar el resultado. Por ejemplo, prueba abrir con la lámpara parpadeando y deja la explicación del apagón para después.
 
-Una **API** es una forma de pedirle algo a un servicio desde un programa. Una **API key** es la credencial secreta con la que ese programa hace solicitudes a tu nombre, con los permisos y el saldo de tu cuenta. El **voice ID** simplemente identifica la voz que quieres usar.
-
-| Credencial | Cuándo usarla | Dónde obtenerla |
-| --- | --- | --- |
-| `ELEVENLABS_API_KEY` | Para que `estudio.py` genere las tomas del piloto | [ElevenLabs → Developers → API Keys](https://elevenlabs.io/app/developers/api-keys) |
-| `ANTHROPIC_API_KEY` | Para integraciones que llaman a Claude por API. Puedes iniciar sesión en Claude Code con una suscripción compatible | [Claude Console → API keys](https://platform.claude.com/keys/api-keys) |
-| `OPENAI_API_KEY` | Para integraciones que llaman a OpenAI por API. Puedes usar la skill en ChatGPT con tu cuenta | [OpenAI Platform → API keys](https://platform.openai.com/api-keys) |
-
-Crea una clave de ElevenLabs para el estudio. Habilita permiso de texto a voz y fija un límite de créditos si la cuenta ofrece ese ajuste. Guarda la clave en un gestor de contraseñas. Si se filtra, revócala y crea otra. [Permisos y gestión de claves de ElevenLabs](https://elevenlabs.io/docs/overview/administration/workspaces/api-keys)
-
-En la misma ventana de PowerShell desde la que correrás Python o abrirás Claude Code, usa el siguiente bloque. Pega la clave **cuando PowerShell la pida**. El valor queda disponible para los procesos que abras desde esa ventana. Evita guardar el valor en el JSON, copiarlo al chat o pegarlo directamente en un comando que quede en el historial.
-
-```powershell
-$claveVoz = Read-Host 'Clave de ElevenLabs' -AsSecureString
-$env:ELEVENLABS_API_KEY = [PSCredential]::new('elevenlabs', $claveVoz).GetNetworkCredential().Password
-Remove-Variable claveVoz
-```
-
-Para elegir voz, abre **My Voices**, reproduce una muestra y elige **⋯ → Copy voice ID**. Usa una voz autorizada que tu plan permita utilizar por API. Algunas voces de la biblioteca pública tienen restricciones para cuentas gratuitas. Pega el ID donde dice `REEMPLAZAR` en `series/la-luz-del-barrio/dias/dia-01/voces.json`. Si tu cuenta requiere otro modelo compatible, puedes añadir el campo `"modelo"` a la voz. El kit parte con `eleven_v4`. [Dónde encontrar el ID de voz](https://elevenlabs.io/docs/help-center/technical/how-do-i-find-the-voice-id-of-my-voices-via-the-website-and-api) · [Modelos y acceso en ElevenLabs](https://elevenlabs.io/docs/overview/capabilities/text-to-speech)
-
-La cuota de voz se mide en créditos de ElevenLabs. Antes de generar el lote, revisa qué cobra tu modelo y el saldo de la cuenta. El plan gratuito contempla uso no comercial con atribución. Para publicar con fines comerciales, revisa las condiciones del plan con el que generaste el audio. [Planes y licencias de ElevenLabs](https://elevenlabs.io/docs/overview/administration/billing)
-
-## 5. Haz tu primer episodio
-
-Abre Claude Code con `claude` desde la carpeta del estudio. Empieza con un pedido acotado que pueda verificar sin gastar créditos.
-
-> /estudio-series Revisa el piloto La luz del barrio. Lee la ficha y el día 1, confirma qué herramientas tengo instaladas y dime qué falta para producirlo. De momento revisa los archivos y deja las voces pendientes.
-
-Si Claude propone ejecutar un comando, lee qué va a hacer antes de aprobarlo. Pídele que te muestre el cambio y cómo comprobó que funcionó. Cuando quieras generar, puedes pedirle que ejecute la secuencia o correrla tú. El piloto ya tiene un día creado.
-
-```powershell
-python estudio.py personajes la-luz-del-barrio
-python estudio.py voces la-luz-del-barrio 1
-python estudio.py animar la-luz-del-barrio 1
-python estudio.py render la-luz-del-barrio 1 --borrador
-python estudio.py editar la-luz-del-barrio 1
-python estudio.py revisar la-luz-del-barrio 1 --sin-voz
-```
-
-Abre `series/la-luz-del-barrio/dias/dia-01/render/capitulo_01.mp4` y la hoja `hoja.jpg`. Escucha las voces y comprueba que los rótulos se lean a tamaño de teléfono. `--sin-voz` omite la transcripción automática y mantiene las comprobaciones de archivos y tiempos. Si el piloto queda fuera del rango de duración, ajusta guion o pausas y repite desde la fase afectada. Cuando el borrador esté listo, repite `render` sin `--borrador`, luego `editar` y `revisar`. El render puede tardar según tu equipo.
-
-Si corriges una sola frase, ajusta el texto de esa línea y usa, por ejemplo, `python estudio.py voces la-luz-del-barrio 1 --lineas 03`. Como cambia la duración de la toma, repite animación, render y edición. Si solo cambias un rótulo, vuelve a editar usando los cuadros existentes. Una vez guardadas tus tomas, puedes mantenerlas y seguir trabajando sin pedirlas otra vez.
-
-El sitio de ElevenLabs también sirve para generar e importar cada toma. Guarda, por ejemplo, `audio/01_Lina.wav` junto a los archivos del día, dentro de su carpeta `audio`. Si descargaste MP3, conviértelo con `ffmpeg -i toma.mp3 -ar 24000 -ac 1 -c:a pcm_s16le 01_Lina.wav`. Cuando los WAV estén en su sitio y correspondan al texto actual, corre `python estudio.py voces la-luz-del-barrio 1 --medir`. Todas las voces nuevas del estudio vienen de ElevenLabs.
-
-Para crear tu propia serie, ejecuta `python estudio.py nueva-serie "Tres noches en la plaza" --dias 3`, completa la ficha y el elenco, y crea el primer día con `python estudio.py nuevo-dia tres-noches-en-la-plaza`. Usa los archivos del piloto como ejemplo para preparar guion, voces, animación y edición.
-
-## 6. Usa Claude Code sin disparar el contexto
-
-Un token es una pequeña unidad de texto que procesa el modelo. Cada conversación va acumulando instrucciones, mensajes, archivos leídos y resultados de herramientas. Claude y ElevenLabs llevan cuentas distintas. Ahorrar mensajes o contexto afecta el uso de Claude, mientras que volver a pedir tomas consume créditos de ElevenLabs.
-
-- **Usa Sonnet para el trabajo diario.** Elige `/model sonnet` para guiones, cambios acotados, JSON y diagnósticos corrientes. Reserva un modelo de más capacidad para un bloqueo o una decisión difícil.
-- **Activa Advisor cuando haya algo importante que revisar.** Si la versión y cuenta lo admiten, mantén Sonnet y usa `/advisor opus` para una sesión con una migración o un error persistente. Cada consulta añade uso y puede leer toda la conversación. Termina con `/advisor off` cuando vuelvas al trabajo habitual.
-- **Pon un límite de lectura en el pedido.** Indica los archivos del día, el problema y la comprobación esperada. Pide el fragmento relevante de un log o una hoja de contactos. Evita cargar todos los renders o el historial entero de capítulos.
-- **Cambia de chat al cambiar de tarea.** Usa `/context` para ver qué ocupa espacio. Dentro de una tarea larga, prueba `/compact` con una instrucción como «conserva archivos modificados, decisiones y siguiente prueba». Antes de usar `/clear` o abrir otra sesión, guarda un resumen corto en un archivo. Al volver, pide que lea ese resumen y los archivos activos.
-- **Mide el uso.** Consulta `/usage` para ver los datos que muestra tu modalidad. Revisa si el tiempo ahorrado por una herramienta compensa los tokens que añade. [Costos y contexto](https://code.claude.com/docs/en/costs) · [Advisor en Claude Code](https://code.claude.com/docs/en/advisor)
-
-Un resumen para retomar podría tener tres líneas. «Entregado: guion y cinco WAV. Falta: comprobar el rótulo final a tamaño móvil. Siguiente paso: editar el día 1 y abrir el MP4». Guarda decisiones permanentes de la carpeta en un `CLAUDE.md` breve y deja el detalle de cada episodio junto al día correspondiente.
-
-## 7. Mejora el estudio y lleva la idea a otro formato
-
-Empieza por terminar un episodio. Registra cuánto tardaste en escribir, generar voces, animar y editar. Luego, si lo publicas, anota retención, comentarios y horas transcurridas desde la publicación en `estadisticas.csv`. Compara episodios a edades parecidas. Si algo cuesta mucho o el público se pierde siempre en el mismo tramo, prueba un cambio por episodio. Por ejemplo, abre con la lámpara fallando y mueve el contexto del apagón después. Escribe qué esperabas, qué viste y qué harás en la próxima entrega.
-
-Puedes convertir una corrección repetida en una plantilla de guion, un ajuste del editor o una nota de la skill. Si usas Git, guarda un cambio pequeño por versión y verifica el piloto antes de compartir una nueva descarga. Deja guardados el guion, el elenco, la configuración de voces y el resultado de la revisión para poder reconstruir la entrega.
-
-Para hacer **otro estudio**, define la unidad que quieres repetir. En un podcast puede ser una cápsula de cinco minutos con fuentes, guion, tomas y mezcla. En un newsletter puede ser una edición con borrador, enlaces comprobados y vista móvil. En programación puede ser una lección con ejemplo ejecutable, solución y prueba desde una carpeta limpia. Cambian los archivos y los criterios. Se conserva el ciclo de preparar, producir, revisar y aprender.
-
-> Usa la skill para diseñar un estudio de cápsulas de ciencia de cinco minutos. Dame una estructura de carpetas, una plantilla de episodio, una revisión de fuentes y un piloto que pueda terminar esta semana. Cuando el formato requiera voz sintética, usa ElevenLabs.
-
-Para darle una skill propia a ese estudio, escribe un `SKILL.md` con un nombre, una descripción que ayude al asistente a reconocer cuándo usarla y las decisiones importantes del proceso. Añade las plantillas como referencias. Pruébala en tres situaciones: un trabajo nuevo, uno que ya trae archivos y uno donde falta un insumo. Ajusta la instrucción que falló y repite la prueba.
+Puedes adaptar el método a un podcast, un newsletter o una lección. Pide una plantilla para una entrega, define qué vas a revisar y termina un piloto antes de repetir el proceso. [Descarga la skill por separado](/descargas/estudio-series/estudio-series-skill.zip).
